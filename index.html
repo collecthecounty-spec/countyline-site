@@ -64,29 +64,6 @@ permalink: /
 </div>
 {% endif %}
 
-{% assign archive_posts = site.posts | where: "section", "archives" | sort: "date" | reverse %}
-{% assign popular_archives = archive_posts | where: "popular", true %}
-{% assign other_archives = archive_posts | where_exp: "post", "post.popular != true" %}
-{% assign carousel_posts = popular_archives | concat: other_archives | slice: 0, 6 %}
-
-{% if carousel_posts.size > 0 %}
-<div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">ARCHIVES &amp; VISUALS</span><div class="rule"></div><div class="tick"></div></div>
-
-<div class="visual-carousel">
-  <button class="carousel-arrow" onclick="scrollHomeCarousel(-1)" aria-label="Scroll left">‹</button>
-  <div class="carousel-track" id="homeCarousel">
-    {% for post in carousel_posts %}
-    {% if post.image %}
-    <a class="archive-tile has-image" href="{{ post.url | relative_url }}" style="background-image:url('{{ post.image | relative_url }}');"><span class="cap mono">{{ post.title | upcase }}{% if post.issue %}<span class="issue">{{ post.issue | upcase }}</span>{% endif %}</span></a>
-    {% else %}
-    <a class="archive-tile {{ post.visual | default: 't1' }}" href="{{ post.url | relative_url }}"><span class="cap mono">{{ post.title | upcase }}{% if post.issue %}<span class="issue">{{ post.issue | upcase }}</span>{% endif %}</span></a>
-    {% endif %}
-    {% endfor %}
-  </div>
-  <button class="carousel-arrow" onclick="scrollHomeCarousel(1)" aria-label="Scroll right">›</button>
-</div>
-{% endif %}
-
 <script>
   // Recently: auto-rotating featured card
   const featuredCards = document.querySelectorAll('.featured-card');
@@ -116,11 +93,5 @@ permalink: /
       clearInterval(featuredTimer);
       startFeaturedTimer();
     }));
-  }
-
-  // Archives & visuals carousel
-  function scrollHomeCarousel(dir){
-    const track = document.getElementById('homeCarousel');
-    if(track) track.scrollBy({left: dir * 220, behavior:'smooth'});
   }
 </script>

@@ -215,15 +215,7 @@ h1.wordmark{
 .more-tile-tag{display:block; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#E89A62; letter-spacing:0.02em;}
 .more-tile-title{display:block; font-family:'Fraunces', serif; font-size:17px; font-weight:500; line-height:1.25; color:var(--on-image); margin-top:5px;}
 
-/* ---- Home visuals carousel ---- */
-.visual-carousel{display:flex; align-items:center; gap:10px; margin-top:8px;}
-.carousel-track{
-  display:flex; gap:14px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x mandatory;
-  padding-bottom:4px;
-}
-.carousel-track::-webkit-scrollbar{height:6px;}
-.carousel-track::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
-.carousel-track .archive-tile{flex:0 0 200px; scroll-snap-align:start;}
+/* ---- Slider arrow buttons ---- */
 .carousel-arrow{
   flex:0 0 auto; width:34px; height:34px; border:1px solid var(--line); background:var(--paper-dim);
   color:var(--pine-deep); font-size:16px; cursor:pointer; border-radius:2px;
@@ -431,7 +423,6 @@ footer{
   .featured-info{padding:20px;}
   .more-grid{grid-template-columns:repeat(2,1fr);}
   .more-tile-title{font-size:15px;}
-  .carousel-track .archive-tile{flex:0 0 160px;}
   .gallery-track img{height:220px;}
   .archive-frame-box{height:auto; aspect-ratio:4/5; padding:10px;}
 }
