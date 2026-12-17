@@ -53,17 +53,12 @@ permalink: /
 
 <div class="more-grid">
   {% for post in more_posts %}
-  <a class="more-card{% if post.image %} has-image{% endif %}{% if post.section == "archives" and post.issue %} is-archive{% endif %}"href="{{ post.url | relative_url }}">
-    {% if post.image %}<img class="more-thumb" src="{{ post.image | relative_url }}" alt="">{% endif %}
-    <div class="more-card-body">
-      {% if post.section == "archives" and post.issue %}
-      <span class="mono">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }} · {{ post.issue | upcase }}</span>
-      {% else %}
-      <span class="mono">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
-      <h4>{{ post.title }}</h4>
-      <p>{{ post.excerpt }}</p>
-      {% endif %}
-    </div>
+  {% assign is_archive = false %}{% if post.section == "archives" %}{% assign is_archive = true %}{% endif %}
+  <a class="more-tile{% unless post.image %} {{ post.visual | default: 't1' }}{% endunless %}" href="{{ post.url | relative_url }}"{% if post.image %} style="background-image:url('{{ post.image | relative_url }}');"{% endif %} aria-label="{{ post.title | escape }}{% if post.issue %} ({{ post.issue }}){% endif %}">
+    <span class="more-tile-cap">
+      <span class="more-tile-tag">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
+      {% unless is_archive %}<span class="more-tile-title">{{ post.title }}</span>{% endunless %}
+    </span>
   </a>
   {% endfor %}
 </div>

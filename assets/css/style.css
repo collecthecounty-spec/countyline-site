@@ -198,8 +198,22 @@ h1.wordmark{
 .more-card .mono{font-size:10.5px; color:var(--rust); display:block; margin-bottom:7px;}
 .more-card h4{font-family:'Fraunces', serif; font-size:16.5px; margin:0 0 5px; font-weight:500;}
 .more-card p{font-size:13px; color:var(--ink-soft); margin:0; line-height:1.5;}
-.more-card.is-archive{align-items:center;}
-.more-card.is-archive .mono{margin-bottom:0;}
+.more-tile{
+  aspect-ratio:4/3; border:1px solid var(--line); position:relative; overflow:hidden;
+  display:flex; align-items:flex-end; padding:14px;
+  background-size:cover; background-position:center; transition:transform .15s, border-color .15s;
+}
+.more-tile:hover{transform:translateY(-2px); border-color:var(--pine);}
+.more-tile::before{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.72) 100%);}
+.more-tile.t1{background:linear-gradient(160deg,#3B5744,#20301F);}
+.more-tile.t2{background:linear-gradient(160deg,#8A6B45,#4A3A28);}
+.more-tile.t3{background:linear-gradient(160deg,#5B6B6C,#2B3839);}
+.more-tile.t4{background:linear-gradient(160deg,#9C5A34,#5A3319);}
+.more-tile.t5{background:linear-gradient(160deg,#46504A,#232B26);}
+.more-tile.t6{background:linear-gradient(160deg,#7A7057,#3E3826);}
+.more-tile-cap{position:relative; z-index:1; display:block;}
+.more-tile-tag{display:block; font-family:'IBM Plex Mono', monospace; font-size:10.5px; color:#E89A62; letter-spacing:0.02em;}
+.more-tile-title{display:block; font-family:'Fraunces', serif; font-size:17px; font-weight:500; line-height:1.25; color:var(--on-image); margin-top:5px;}
 
 /* ---- Home visuals carousel ---- */
 .visual-carousel{display:flex; align-items:center; gap:10px; margin-top:8px;}
@@ -415,7 +429,8 @@ footer{
   .featured-card{grid-template-columns:1fr;}
   .featured-visual{min-height:140px;}
   .featured-info{padding:20px;}
-  .more-grid{grid-template-columns:1fr;}
+  .more-grid{grid-template-columns:repeat(2,1fr);}
+  .more-tile-title{font-size:15px;}
   .carousel-track .archive-tile{flex:0 0 160px;}
   .gallery-track img{height:220px;}
   .archive-frame-box{height:auto; aspect-ratio:4/5; padding:10px;}
