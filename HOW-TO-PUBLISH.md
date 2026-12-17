@@ -32,14 +32,22 @@ excerpt: "One sentence — shows up in card previews across the site."
 
 Everything after the second `---` is the body — write it as plain Markdown (paragraphs, `**bold**`, `[links](url)`, lists, etc.).
 
+## How the home page picks posts
+
+The home page fills itself in from your posts every time the site rebuilds — there's nothing to flag or edit. It has three sections, and no post or photo ever shows up in more than one of them:
+
+1. **Recently** — one big banner for your newest post that is *not* an archive entry (so any essay, project or product). Publish a new essay and it takes this spot.
+2. **Latest Articles** — the 3 newest `section: articles` posts, not counting whichever one is on the banner. When a new essay takes the banner, the previous one slides into this row and the oldest of the three drops off.
+3. **More from CountyLine** — 6 tiles picked at random each time someone loads the page, from every other post on the site (archives, older essays, projects, products). It skips anything already shown above, including archive photos that reuse the same image as the banner or an article card, and it favors tiles the visitor didn't see last time.
+
+So what matters for the home page is just the post's **date** (newest wins) and its **section** (archives never take the banner or the article row).
+
 ### Optional fields
 
-- **featured: true** — pulls this post into the "Recently" rotator on the home page. Only the 3 most recently-dated `featured: true` posts show there; if nothing is flagged, the home page just falls back to the 3 newest posts site-wide.
-- **popular: true** — (archives only) bumps this entry to the front of the "Archives & Visuals" carousel on the home page, ahead of ones sorted by date.
-- **visual: t1** through **t6** — picks one of six built-in gradient backgrounds for the post's visual banner and its tile in Archives/the home carousel. Cycle through `t1`–`t6` for variety; there's no need to keep them unique.
+- **visual: t1** through **t6** — picks one of six built-in gradient backgrounds for the post's visual banner and its tiles on the Archives page and home page (only used when there's no `image`). Cycle through `t1`–`t6` for variety; there's no need to keep them unique.
 - **tag: "Some short label"** — projects only. Overrides the mono label shown on the Projects page (e.g. "Channel build-out") instead of just showing "Project".
-- **issue: "Volume 1 - Issue 1"** — shows a small reference number next to the type label at the top of the post (e.g. "ESSAY · VOLUME 1 - ISSUE 1"). Optional; only appears on the post's own page.
-- **image: /assets/images/your-photo.jpg** — a real photo for this post. When set, it replaces the `visual` gradient everywhere this post's thumbnail shows up: the Articles listing row, the Archives grid/carousel tile, and the post's own banner (unless `gallery` is also set, see below). See "Adding photos and videos" below.
+- **issue: "Volume 1 - Issue 1"** — shows a small reference number next to the type label at the top of the post (e.g. "ESSAY · VOLUME 1 - ISSUE 1"). Optional; appears at the top of the post and on its home page banner, card or tile. On archive entries, use the same `issue` as the essay they belong to.
+- **image: /assets/images/your-photo.jpg** — a real photo for this post. When set, it replaces the `visual` gradient everywhere this post's thumbnail shows up: the Articles listing row, the Archives grid tile, the home page, and the post's own banner (unless `gallery` is also set, see below). See "Adding photos and videos" below.
 - **credit: "Name"** — who took or made the photo. Shown as a small "Credit: Name" line under the image on its page. Add **credit_url:** with a link (their site, Instagram, the source) to make the name clickable. On Archive items the photo is always shown whole, never cropped, inside a frame that's the same size on every item.
 - **gallery: [list of image paths]** — a scrollable photo album at the top of the post, in place of the single banner. See "Adding photos and videos" below. Keep `image:` set too (pick one photo from the set) so the post still has a real thumbnail on Articles/Archives listings, which don't use `gallery`.
 
@@ -53,7 +61,7 @@ Everything after the second `---` is the body — write it as plain Markdown (pa
    ```yaml
    image: /assets/images/two-truths-01.jpg
    ```
-   (Note the leading `/`.) This becomes the post's thumbnail on the Articles/Archives listings, its tile in the home page carousel, and the banner image at the top of the post itself — no `visual: tN` needed once `image` is set.
+   (Note the leading `/`.) This becomes the post's thumbnail on the Articles/Archives listings, its home page banner, card or tile, and the banner image at the top of the post itself — no `visual: tN` needed once `image` is set.
 
 **A scrollable photo album at the top of the post:** upload all the photos the same way, then list them under `gallery:` in front matter, one per line:
 ```yaml
@@ -89,7 +97,6 @@ type: Essay
 section: articles
 permalink: /articles/my-new-essay/
 excerpt: "One sentence describing it."
-featured: true
 visual: t3
 ---
 Your essay text goes here, in plain Markdown paragraphs.
@@ -117,7 +124,6 @@ section: archives
 permalink: /archives/archive-name/
 excerpt: "One line about this set."
 visual: t5
-popular: true
 ---
 Optional short caption text.
 ```
