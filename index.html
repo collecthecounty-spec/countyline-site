@@ -35,9 +35,11 @@ permalink: /
   {% endfor %}
   {% if featured_posts.size > 1 %}
   <div class="featured-dots">
+    <button class="carousel-arrow featured-arrow" data-dir="-1" aria-label="Previous">‹</button>
     {% for post in featured_posts %}
     <button class="dot{% if forloop.first %} active{% endif %}" data-i="{{ forloop.index0 }}" aria-label="Featured item {{ forloop.index }}"></button>
     {% endfor %}
+    <button class="carousel-arrow featured-arrow" data-dir="1" aria-label="Next">›</button>
   </div>
   {% endif %}
 </div>
@@ -110,6 +112,12 @@ permalink: /
     startFeaturedTimer();
     featuredDots.forEach(d => d.addEventListener('click', () => {
       showFeatured(Number(d.dataset.i));
+      clearInterval(featuredTimer);
+      startFeaturedTimer();
+    }));
+    document.querySelectorAll('.featured-arrow').forEach(a => a.addEventListener('click', () => {
+      const n = featuredCards.length;
+      showFeatured((featuredIndex + Number(a.dataset.dir) + n) % n);
       clearInterval(featuredTimer);
       startFeaturedTimer();
     }));

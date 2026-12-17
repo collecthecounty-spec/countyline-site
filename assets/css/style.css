@@ -179,7 +179,8 @@ h1.wordmark{
   border-bottom:1px solid var(--pine-deep); display:inline-block;
 }
 .featured-link:hover{color:var(--rust); border-color:var(--rust);}
-.featured-dots{display:flex; gap:8px; justify-content:center; margin-top:16px;}
+.featured-dots{display:flex; gap:8px; justify-content:center; align-items:center; margin-top:16px;}
+.featured-dots .featured-arrow{margin:0 8px;}
 .featured-dots .dot{width:7px; height:7px; border-radius:50%; background:var(--line); border:none; cursor:pointer; padding:0;}
 .featured-dots .dot.active{background:var(--pine);}
 
