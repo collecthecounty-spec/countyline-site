@@ -161,14 +161,14 @@ h1.wordmark{
   font-size:19px; line-height:1.65; max-width:560px; color:var(--ink);
 }
 
-/* ---- Recently (featured rotator) ---- */
+/* ---- Recently (single banner) ---- */
 .featured-wrap{position:relative; margin-top:8px;}
 .featured-card{
-  display:none; grid-template-columns:220px 1fr; align-items:stretch;
+  display:none; grid-template-columns:1.25fr 1fr; align-items:stretch;
   border:1px solid var(--line); background:var(--paper-dim);
 }
 .featured-card.active{display:grid; animation:fadeIn .4s ease;}
-.featured-visual{min-height:200px; background-size:cover; background-position:center;}
+.featured-visual{min-height:320px; background-size:cover; background-position:center;}
 .featured-info{padding:26px 26px 26px 24px; display:flex; flex-direction:column; justify-content:center;}
 .featured-tag{font-size:11px; color:var(--rust); display:block; margin-bottom:10px;}
 .featured-info h3{font-family:'Fraunces', serif; font-weight:500; font-size:28px; margin:0 0 10px; color:var(--pine-deep);}
@@ -178,11 +178,9 @@ h1.wordmark{
   letter-spacing:0.05em; background:none; border:none; color:var(--pine-deep); cursor:pointer; padding:0 0 2px;
   border-bottom:1px solid var(--pine-deep); display:inline-block;
 }
-.featured-link:hover{color:var(--rust); border-color:var(--rust);}
-.featured-dots{display:flex; gap:8px; justify-content:center; align-items:center; margin-top:16px;}
-.featured-dots .featured-arrow{margin:0 8px;}
-.featured-dots .dot{width:7px; height:7px; border-radius:50%; background:var(--line); border:none; cursor:pointer; padding:0;}
-.featured-dots .dot.active{background:var(--pine);}
+.featured-card{color:inherit; transition:border-color .15s;}
+.featured-card:hover{border-color:var(--pine);}
+.featured-card:hover .featured-link{color:var(--rust); border-color:var(--rust);}
 
 /* ---- More from CountyLine ---- */
 .more-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:8px;}
@@ -203,6 +201,7 @@ h1.wordmark{
   display:flex; align-items:flex-end; padding:14px;
   background-size:cover; background-position:center; transition:transform .15s, border-color .15s;
 }
+.more-tile[hidden]{display:none;}
 .more-tile:hover{transform:translateY(-2px); border-color:var(--pine);}
 .more-tile::before{content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.72) 100%);}
 .more-tile.t1{background:linear-gradient(160deg,#3B5744,#20301F);}
@@ -237,7 +236,7 @@ h1.wordmark{
 .article-card:hover .article-card-img{border-color:var(--rust);}
 .article-card:hover .article-card-title{color:var(--rust);}
 
-/* ---- Slider arrow buttons ---- */
+/* ---- Arrow buttons (post galleries) ---- */
 .carousel-arrow{
   flex:0 0 auto; width:34px; height:34px; border:1px solid var(--line); background:var(--paper-dim);
   color:var(--pine-deep); font-size:16px; cursor:pointer; border-radius:2px;

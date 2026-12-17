@@ -8,44 +8,36 @@ permalink: /
   <p class="lede">Talking about cool stuff.</p>
 </div>
 
-{% assign featured_posts = site.posts | where: "featured", true | sort: "date" | reverse %}
-{% if featured_posts.size == 0 %}
-  {% assign featured_posts = site.posts | sort: "date" | reverse %}
-{% endif %}
-{% assign featured_posts = featured_posts | slice: 0, 3 %}
+{% comment %}
+  Home page sections never repeat a post or an image:
+  1. Recently: one banner, the newest piece that isn't an archive photo (essays and other long-form media).
+  2. Latest Articles: the 3 newest articles, not counting the banner.
+  3. More from CountyLine: 6 random posts on each visit, skipping anything (post or image) shown above.
+{% endcomment %}
+{% assign newest_first = site.posts | sort: "date" | reverse %}
+{% assign banner = newest_first | where_exp: "p", "p.section != 'archives'" | first %}
 
-{% if featured_posts.size > 0 %}
+{% if banner %}
 <div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">RECENTLY</span><div class="rule"></div><div class="tick"></div></div>
 
 <div class="featured-wrap">
-  {% for post in featured_posts %}
-  <div class="featured-card{% if forloop.first %} active{% endif %}" data-i="{{ forloop.index0 }}">
-    {% if post.image %}
-    <div class="featured-visual" style="background-image:url('{{ post.image | relative_url }}');"></div>
+  <a class="featured-card active" href="{{ banner.url | relative_url }}">
+    {% if banner.image %}
+    <div class="featured-visual" style="background-image:url('{{ banner.image | relative_url }}');"></div>
     {% else %}
-    <div class="featured-visual {{ post.visual | default: 't1' }}"></div>
+    <div class="featured-visual {{ banner.visual | default: 't1' }}"></div>
     {% endif %}
     <div class="featured-info">
-      <span class="mono featured-tag">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
-      <h3>{{ post.title }}</h3>
-      <p>{{ post.excerpt }}</p>
-      <a class="featured-link" href="{{ post.url | relative_url }}">Read it →</a>
+      <span class="mono featured-tag">{{ banner.type | upcase }} · {{ banner.date | date: "%b %Y" | upcase }}{% if banner.issue %} · {{ banner.issue | upcase }}{% endif %}</span>
+      <h3>{{ banner.title }}</h3>
+      <p>{{ banner.excerpt }}</p>
+      <span class="featured-link">Read it →</span>
     </div>
-  </div>
-  {% endfor %}
-  {% if featured_posts.size > 1 %}
-  <div class="featured-dots">
-    <button class="carousel-arrow featured-arrow" data-dir="-1" aria-label="Previous">‹</button>
-    {% for post in featured_posts %}
-    <button class="dot{% if forloop.first %} active{% endif %}" data-i="{{ forloop.index0 }}" aria-label="Featured item {{ forloop.index }}"></button>
-    {% endfor %}
-    <button class="carousel-arrow featured-arrow" data-dir="1" aria-label="Next">›</button>
-  </div>
-  {% endif %}
+  </a>
 </div>
 {% endif %}
 
-{% assign latest_articles = site.posts | where: "section", "articles" | sort: "date" | reverse | slice: 0, 3 %}
+{% assign latest_articles = newest_first | where: "section", "articles" | where_exp: "p", "p.url != banner.url" | slice: 0, 3 %}
 {% if latest_articles.size > 0 %}
 <div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">LATEST ARTICLES</span><div class="rule"></div><div class="tick"></div></div>
 
@@ -61,61 +53,64 @@ permalink: /
 </div>
 {% endif %}
 
-{% comment %}More from CountyLine: the two latest essays, each followed by every archive post from its issue (skipping any that reuse the essay's own image).{% endcomment %}
-{% assign latest_essays = site.posts | where: "section", "articles" | sort: "date" | reverse | slice: 0, 2 %}
-{% assign more_posts = "" | split: "" %}
-{% for essay in latest_essays %}
-  {% assign more_posts = more_posts | push: essay %}
-  {% if essay.issue %}
-    {% assign issue_archives = site.posts | where: "section", "archives" | where: "issue", essay.issue | where_exp: "p", "p.image != essay.image" | sort: "date" %}
-    {% assign more_posts = more_posts | concat: issue_archives %}
-  {% endif %}
+{% comment %}Everything already on the page above: their URLs and images, so the random grid can skip them.{% endcomment %}
+{% assign used_urls = "|" | append: banner.url | append: "|" %}
+{% assign used_images = "|" %}
+{% if banner.image %}{% assign used_images = used_images | append: banner.image | append: "|" %}{% endif %}
+{% for post in latest_articles %}
+  {% assign used_urls = used_urls | append: post.url | append: "|" %}
+  {% if post.image %}{% assign used_images = used_images | append: post.image | append: "|" %}{% endif %}
 {% endfor %}
 
-{% if more_posts.size > 0 %}
 <div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">MORE FROM COUNTYLINE</span><div class="rule"></div><div class="tick"></div></div>
 
-<div class="more-grid">
-  {% for post in more_posts %}
+<div class="more-grid" id="moreGrid" data-show="6">
+  {% assign shown = 0 %}
+  {% for post in newest_first %}
+  {% capture url_key %}|{{ post.url }}|{% endcapture %}
+  {% if used_urls contains url_key %}{% continue %}{% endif %}
+  {% if post.image %}
+    {% capture image_key %}|{{ post.image }}|{% endcapture %}
+    {% if used_images contains image_key %}{% continue %}{% endif %}
+  {% endif %}
   {% assign is_archive = false %}{% if post.section == "archives" %}{% assign is_archive = true %}{% endif %}
-  <a class="more-tile{% unless post.image %} {{ post.visual | default: 't1' }}{% endunless %}" href="{{ post.url | relative_url }}"{% if post.image %} style="background-image:url('{{ post.image | relative_url }}');"{% endif %} aria-label="{{ post.title | escape }}{% if post.issue %} ({{ post.issue }}){% endif %}">
+  <a class="more-tile{% unless post.image %} {{ post.visual | default: 't1' }}{% endunless %}" href="{{ post.url | relative_url }}" data-image="{{ post.image }}"{% if shown >= 6 %} hidden{% endif %}{% if post.image %} style="background-image:url('{{ post.image | relative_url }}');"{% endif %} aria-label="{{ post.title | escape }}{% if post.issue %} ({{ post.issue }}){% endif %}">
     <span class="more-tile-cap">
       <span class="more-tile-tag">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
       {% unless is_archive %}<span class="more-tile-title">{{ post.title }}</span>{% endunless %}
     </span>
   </a>
+  {% assign shown = shown | plus: 1 %}
   {% endfor %}
 </div>
-{% endif %}
 
 <script>
-  // Recently: auto-rotating featured card
-  const featuredCards = document.querySelectorAll('.featured-card');
-  const featuredDots = document.querySelectorAll('.featured-dots .dot');
-  let featuredIndex = 0;
-  let featuredTimer;
-  function showFeatured(i){
-    featuredCards.forEach(c => c.classList.remove('active'));
-    featuredDots.forEach(d => d.classList.remove('active'));
-    featuredCards[i].classList.add('active');
-    featuredDots[i].classList.add('active');
-    featuredIndex = i;
-  }
-  function startFeaturedTimer(){
-    featuredTimer = setInterval(() => showFeatured((featuredIndex + 1) % featuredCards.length), 6000);
-  }
-  if(featuredCards.length > 1){
-    startFeaturedTimer();
-    featuredDots.forEach(d => d.addEventListener('click', () => {
-      showFeatured(Number(d.dataset.i));
-      clearInterval(featuredTimer);
-      startFeaturedTimer();
-    }));
-    document.querySelectorAll('.featured-arrow').forEach(a => a.addEventListener('click', () => {
-      const n = featuredCards.length;
-      showFeatured((featuredIndex + Number(a.dataset.dir) + n) % n);
-      clearInterval(featuredTimer);
-      startFeaturedTimer();
-    }));
-  }
+  // More from CountyLine: random pick on every visit, favoring tiles not shown last time
+  (function(){
+    const grid = document.getElementById('moreGrid');
+    if(!grid) return;
+    const count = Number(grid.dataset.show) || 6;
+    const KEY = 'cl-more-last';
+    let last = [];
+    try { last = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e) {}
+    const tiles = Array.from(grid.querySelectorAll('.more-tile'));
+    for(let i = tiles.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+    }
+    // Tiles not seen last visit go first, so each visit looks different
+    tiles.sort((a, b) => last.includes(a.getAttribute('href')) - last.includes(b.getAttribute('href')));
+    const picked = [];
+    const usedImages = new Set();
+    for(const t of tiles){
+      if(picked.length >= count) break;
+      const img = t.dataset.image;
+      if(img && usedImages.has(img)) continue;
+      if(img) usedImages.add(img);
+      picked.push(t);
+    }
+    tiles.forEach(t => { t.hidden = true; });
+    picked.forEach(t => { t.hidden = false; grid.appendChild(t); });
+    try { localStorage.setItem(KEY, JSON.stringify(picked.map(t => t.getAttribute('href')))); } catch(e) {}
+  })();
 </script>
