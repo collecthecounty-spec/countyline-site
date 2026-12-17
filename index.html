@@ -45,13 +45,29 @@ permalink: /
 </div>
 {% endif %}
 
-{% comment %}More from CountyLine: the two latest essays, each followed by every archive post from its issue.{% endcomment %}
+{% assign latest_articles = site.posts | where: "section", "articles" | sort: "date" | reverse | slice: 0, 3 %}
+{% if latest_articles.size > 0 %}
+<div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">LATEST ARTICLES</span><div class="rule"></div><div class="tick"></div></div>
+
+<div class="article-cards">
+  {% for post in latest_articles %}
+  <a class="article-card" href="{{ post.url | relative_url }}">
+    <span class="article-card-img{% unless post.image %} {{ post.visual | default: 't1' }}{% endunless %}"{% if post.image %} style="background-image:url('{{ post.image | relative_url }}');"{% endif %}>
+      <span class="article-card-label">{{ post.type | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
+    </span>
+    <span class="article-card-title">{{ post.title }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% comment %}More from CountyLine: the two latest essays, each followed by every archive post from its issue (skipping any that reuse the essay's own image).{% endcomment %}
 {% assign latest_essays = site.posts | where: "section", "articles" | sort: "date" | reverse | slice: 0, 2 %}
 {% assign more_posts = "" | split: "" %}
 {% for essay in latest_essays %}
   {% assign more_posts = more_posts | push: essay %}
   {% if essay.issue %}
-    {% assign issue_archives = site.posts | where: "section", "archives" | where: "issue", essay.issue | sort: "date" %}
+    {% assign issue_archives = site.posts | where: "section", "archives" | where: "issue", essay.issue | where_exp: "p", "p.image != essay.image" | sort: "date" %}
     {% assign more_posts = more_posts | concat: issue_archives %}
   {% endif %}
 {% endfor %}
