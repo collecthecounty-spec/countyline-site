@@ -45,8 +45,16 @@ permalink: /
 </div>
 {% endif %}
 
-{% assign all_posts = site.posts | sort: "date" | reverse %}
-{% assign more_posts = all_posts | difference: featured_posts | slice: 0, 6 %}
+{% comment %}More from CountyLine: the two latest essays, each followed by every archive post from its issue.{% endcomment %}
+{% assign latest_essays = site.posts | where: "section", "articles" | sort: "date" | reverse | slice: 0, 2 %}
+{% assign more_posts = "" | split: "" %}
+{% for essay in latest_essays %}
+  {% assign more_posts = more_posts | push: essay %}
+  {% if essay.issue %}
+    {% assign issue_archives = site.posts | where: "section", "archives" | where: "issue", essay.issue | sort: "date" %}
+    {% assign more_posts = more_posts | concat: issue_archives %}
+  {% endif %}
+{% endfor %}
 
 {% if more_posts.size > 0 %}
 <div class="marker-line"><div class="tick"></div><div class="rule"></div><span class="marker-label">MORE FROM COUNTYLINE</span><div class="rule"></div><div class="tick"></div></div>
