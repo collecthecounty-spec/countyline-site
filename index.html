@@ -51,12 +51,11 @@ permalink: /
 
 <div class="more-grid">
   {% for post in more_posts %}
-  <a class="more-card{% if post.image %} has-image{% endif %}" href="{{ post.url | relative_url }}">
+  <a class="more-card{% if post.image %} has-image{% endif %}{% if post.section == "archives" and post.issue %} is-archive{% endif %}"href="{{ post.url | relative_url }}">
     {% if post.image %}<img class="more-thumb" src="{{ post.image | relative_url }}" alt="">{% endif %}
     <div class="more-card-body">
       {% if post.section == "archives" and post.issue %}
-      <span class="mono">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}</span>
-      <h4>{{ post.issue | upcase }}</h4>
+      <span class="mono">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }} · {{ post.issue | upcase }}</span>
       {% else %}
       <span class="mono">{{ post.type | upcase }} · {{ post.date | date: "%b %Y" | upcase }}{% if post.issue %} · {{ post.issue | upcase }}{% endif %}</span>
       <h4>{{ post.title }}</h4>
